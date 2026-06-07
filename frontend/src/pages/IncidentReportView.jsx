@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 import api from "../lib/axios.js";
+
+import './AllPages.css'
 
 import NavHeader from '../components/NavHeader.jsx'
 import NavSidebar from '../components/NavSidebar.jsx'
@@ -12,6 +14,8 @@ const IncidentReportView = () => {
   const [isRatelimited, setRateLimited] = useState(false);
   const [isLoading, setLoading] = useState(true);
   const [incidentReports, setIncidentReports] = useState([]);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchIncidentReports = async () => {
@@ -53,28 +57,35 @@ const IncidentReportView = () => {
   }
 
   return (
-    <div>
-      <NavHeader/>
-      <NavSidebar/>
-
+    <div className='page_bg'>
       {isRatelimited && <RateLimitUi />}
 
-      <div>
-        {isLoading &&<div> Loading Incident Reports... </div>}
+      <NavHeader/>
+      <NavSidebar/>
+      <div className='bg_logo'></div>
 
-        {incidentReports.length > 0 && !isRatelimited && ( 
+      <div className='page_content'>
+        <div className='page_title'>
+          Incident Reports
+          <button onClick={(e) => navigate("/IncidentReport/Add")} disabled={isLoading}>Add Incident</button>
+        </div>
+        
+        
+        {isLoading &&<div className='page_loading'> Loading Incident Reports... </div>}
+
+        {(incidentReports.length > 0 && !isRatelimited && !isLoading) && ( 
           <div>
             <table>
               <thead>
                 <tr>
-                  <th width="100px">ID</th>
-                  <th width="100px">Title</th>
+                  <th width="200px">ID</th>
+                  <th width="200px">Title</th>
                   <th>Location</th>
                   <th>Reported by</th>
                   <th>Reported at</th>
                   <th>Status</th>
-                  <th width="100px">Delete</th>
-                  <th width="100px">Update</th>
+                  <th width="70px">Delete</th>
+                  <th width="70px">Update</th>
                 </tr>
               </thead>
               <tbody>
@@ -86,10 +97,10 @@ const IncidentReportView = () => {
                     <td>{i.reportedBy}</td>
                     <td>{i.createdAt}</td>
                     <td>{i.status}</td>
-                    <td><button onClick={(e) => handleDelete(e, i._id)}>Delete</button></td>
+                    <td><button className='btn_delete' onClick={(e) => handleDelete(e, i._id)}></button></td>
                     <td>
                       <Link to={`/IncidentReport/${i._id}`}>
-                       <button>Update</button>
+                       <button className='btn_edit'></button>
                       </Link>
                     </td>
                   </tr>

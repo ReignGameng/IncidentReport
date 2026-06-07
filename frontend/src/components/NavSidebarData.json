@@ -1,0 +1,51 @@
+[   
+    {
+        "title": "Home",
+        "icon": "bi-gear-fill",
+        "path": "/"
+    },
+    {
+        "title": "Incident Reports",
+        "icon": "bi-gear-fill",
+        "SubMenu": [
+            {
+                "title": "All Incident Report",
+                "path": "/IncidentReport"
+            },
+            {
+                "title": "Add Incident Report",
+                "path": "/IncidentReport/Add"
+            }
+        ]
+    },
+    {
+        "title": "Complaints",
+        "icon": "bi-info-circle-fill",
+        "SubMenu": [
+            {
+                "title": "All Complaints",
+                "path": "/Complaint"
+            },
+            {
+                "title": "Add Complaints",
+                "path": "/Complaint/Add"
+            }
+        ]
+    },
+
+    {
+        "title": "profile",
+        "icon": "bi-gear-fill",
+        "path": "/Profile"
+    },
+    {
+        "title": "register",
+        "icon": "bi-gear-fill",
+        "path": "/Register"
+    },
+    {
+        "title": "login",
+        "icon": "bi-gear-fill",
+        "path": "/LogIn"
+    }
+]

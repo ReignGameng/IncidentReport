@@ -1,0 +1,327 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+
+    font-family: 'barlow-semi-condensed-regular';
+}
+
+.barlow-semi-condensed-regular {
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.barlow-semi-condensed-bold {
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+
+.page_bg{
+    width: 100%;
+    height: 100vh;
+    
+    background-image: linear-gradient(rgba(40, 92, 77, 1), rgba(0, 0, 0, 0.8)), url('../assets/Bg_Original.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.bg_logo{
+    width: 300px;
+    height: 300px;
+    
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+
+    opacity: 0.3;
+    
+    background-image: url('../assets/Bg_Logo.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.bg_header{
+    width: 100%;
+    height: 140px;
+    
+    position: absolute;
+    top: 0;
+    margin: auto;
+
+    opacity: 0.1;
+    
+    background-image: url('../assets/Bg_Header.png');
+    background-repeat: repeat-x;
+    background-position: calc(100% - 0px) 52%;
+}
+
+.page_content{
+    padding: 0 30px 30px 30px;
+    font-size: 16px;
+    color: #e7efe7;
+}
+
+.page_title{
+    width: 100%;
+    height: 50px;
+
+    padding-top: 10px;
+
+    font-size: 28px;
+    font-weight: bold;
+    text-transform: uppercase;
+
+    display: flex;
+    justify-content: space-between;
+}
+
+.page_title button{
+    width: 150px;
+    height: 30px;
+
+    background-color: #285c4d;
+    color: #ffffff;
+
+    border: 2px #50a684 solid;
+    border-radius: 5px;
+
+    text-transform: capitalize;
+    font-weight: bold;
+
+    
+}
+
+.page_title button:hover{
+    background-color: #50a684;
+    border-color: #fff;
+
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.page_title button:disabled{
+    background-color: #80dab6;
+    border-color: #fff;
+
+    transition: 0.3s ease;
+    cursor: default;
+}
+
+.page_loading{
+    height: 100%;
+    font-size: 50px;
+    text-align: center;
+}
+
+
+table {
+    width: 100%;
+    text-align: center;
+    border-collapse: collapse;
+}
+
+table td, table th{
+    padding: 5px;
+    text-align: center;
+    border: 2px #50a684 solid;
+}
+
+table th{
+    background-color: #285c4d;;
+}
+
+table td{
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+table tr:hover{
+    background-color: rgba(0, 0, 0, 0.5);
+    transition: 0.3s ease;
+}
+
+table button{
+    width: 50px;
+    height: 30px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background-color: transparent;
+    border: transparent;
+    padding: 2px;
+}
+
+table .btn_delete{
+    background-image: url('../assets/Icon_DeleteColored.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+table .btn_edit{
+    background-image: url('../assets/Icon_EditColored.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+table button:hover{
+    background-color: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    border-radius: 5px;
+
+    transition: 0.3s ease;
+}
+
+table img{
+    height: 20px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+}
+
+
+
+.form_header{
+    width: 100%;
+    height: 60px;
+
+    padding: 20px;
+}
+
+.form_header .plain{
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.form_content{
+    z-index: 1;
+    min-width: 200px;
+    width: fit-content;
+    min-height: 100px;
+    height: fit-content;
+    background-color: #fff;
+
+    padding: 0 50px 20px 50px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+
+    border: 4px #93c47d solid;
+    border-radius: 10px;
+
+    color: #285c4d;
+
+    flex-direction: column;
+    display: flex;
+    justify-content:center;
+    align-items: center;
+}
+
+.form_content h2{
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+
+    color: #93c47d;
+}
+
+.form_content label{
+    width: 150px;
+    height: 25px;
+
+    margin-right: 5px;
+    margin-bottom: 5px;
+    text-align: right;
+
+    font-weight: bold;
+
+    display: inline-block;
+}
+
+.form_content input{
+    width: 200px;
+    height: 25px;
+    padding-left: 5px;
+
+    border: 2px #50a684 solid;
+    border-radius: 5px;
+}
+
+.form_content button{
+    width: 75px;
+    height: 25px;
+
+    background-color: #285c4d;
+    color: #ffffff;
+
+    border: 2px #285c4d solid;
+    border-radius: 5px;
+
+    text-transform: capitalize;
+    font-weight: bold;
+}
+
+.form_button{
+    width: 100%;
+    display: flex;
+    justify-content: end;
+    gap: 5px;
+}
+
+.form_button button:hover{
+    background-color: #50a684;
+    border-color: #fff;
+
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.form_button button:disabled{
+    background-color: #80dab6;
+    border-color: #fff;
+
+    transition: 0.3s ease;
+    cursor: default;
+}
+
+.x_divider{
+    width: 100%;
+    height: 2px;
+
+    margin: 10px 0 10px 0;
+
+    background-color: #93c47d;
+}
+
+.onlybutton{
+    width: 100%;
+}
+
+.accountquestion{
+    width: 100%;
+    text-align: left;
+}
+
+.accountquestion a{
+    font-weight: bold;
+    text-decoration: none;
+
+    color: #285c4d;
+}

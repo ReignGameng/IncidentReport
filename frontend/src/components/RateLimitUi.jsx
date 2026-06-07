@@ -2,7 +2,7 @@ import React from 'react'
 
 const RateLimitUi = () => {
   return (
-    <div>Rate limited!!</div>
+    <div style={{fontSize: '50px'}}>Rate limited!!</div>
   )
 }
 

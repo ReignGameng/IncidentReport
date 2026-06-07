@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
+
 import api from '../lib/axios';
+
+import './AllPages.css'
 
 const IncidentReportEdit = () => {
   const [isRatelimited, setRateLimited] = useState(false);
@@ -79,65 +82,89 @@ const IncidentReportEdit = () => {
   }
   
   return (
-    <div>
-      <label>Title</label>
-      <input 
-        type='text'
-        disabled={!isEdit}
-        placeholder='enter title'
-        value={newincidentreport.title || incidentreport.title || ""}
-        onChange={(e) => setnewincidentreport({ ...newincidentreport, title: e.target.value})}
-      />
-      <label>Description</label>
-      <input 
-        type='text'
-        disabled={!isEdit}
-        placeholder='enter description'
-        value={newincidentreport.description || incidentreport.description || ""}
-        onChange={(e) => setnewincidentreport({ ...newincidentreport, description: e.target.value})}
-      />
-      <label>People Involved</label>
-      <input 
-        type='text'
-        disabled={!isEdit}
-        placeholder='enter people involved'
-        value={newincidentreport.peopleInvolved || incidentreport.peopleInvolved || ""}
-        onChange={(e) => setnewincidentreport({ ...newincidentreport, peopleInvolved: e.target.value})}
-      />
-      <label>Location</label>
-      <input 
-        type='text'
-        disabled={!isEdit}
-        placeholder='enter location'
-        value={newincidentreport.location || incidentreport.location || ""}
-        onChange={(e) => setnewincidentreport({ ...newincidentreport, location: e.target.value})}
-      />
-      <label>Category</label>
-      <input 
-        type='text'
-        disabled={!isEdit}
-        placeholder='enter category'
-        value={newincidentreport.category || incidentreport.category || ""}
-        onChange={(e) => setnewincidentreport({ ...newincidentreport, category: e.target.value})}
-      />
-      <label>Reported By</label>
-      <input 
-        type='text'
-        disabled={!isEdit}
-        placeholder='enter Reported By'
-        value={newincidentreport.reportedBy || incidentreport.reportedBy || ""}
-        onChange={(e) => setnewincidentreport({ ...newincidentreport, reportedBy: e.target.value})}
-      />
-          
-      <button onClick={handleEdit}>
-        {isEdit ? "save" : "edit"}
-      </button>
-      <button disabled={isEdit} onClick={handleDelete}>
-        delete
-      </button>
-      <button onClick={handlerestart}>
-        {isEdit ? "cancel" : "close"}
-      </button>
+    <div className='page_bg'>
+      <div className='bg_logo'></div>
+
+      <div className='form_header'>
+        <Link className='plain' to={"/IncidentReport"}>{'< back'}</Link>
+      </div>
+
+      <div className='form_content'>
+        <div>
+          <h2>{isEdit ? "Edit Incident Report" : "View Incident Report"}</h2>
+          <label>Title</label>
+          <input 
+            type='text'
+            disabled={!isEdit}
+            placeholder='enter title'
+            value={newincidentreport.title || incidentreport.title || ""}
+            onChange={(e) => setnewincidentreport({ ...newincidentreport, title: e.target.value})}
+          />
+          <br/>
+
+          <label>Description</label>
+          <input 
+            type='text'
+            disabled={!isEdit}
+            placeholder='enter description'
+            value={newincidentreport.description || incidentreport.description || ""}
+            onChange={(e) => setnewincidentreport({ ...newincidentreport, description: e.target.value})}
+          />
+          <br/>
+
+          <label>People Involved</label>
+          <input 
+            type='text'
+            disabled={!isEdit}
+            placeholder='enter people involved'
+            value={newincidentreport.peopleInvolved || incidentreport.peopleInvolved || ""}
+            onChange={(e) => setnewincidentreport({ ...newincidentreport, peopleInvolved: e.target.value})}
+          />
+          <br/>
+
+          <label>Location</label>
+          <input 
+            type='text'
+            disabled={!isEdit}
+            placeholder='enter location'
+            value={newincidentreport.location || incidentreport.location || ""}
+            onChange={(e) => setnewincidentreport({ ...newincidentreport, location: e.target.value})}
+          />
+          <br/>
+
+          <label>Category</label>
+          <input 
+            type='text'
+            disabled={!isEdit}
+            placeholder='enter category'
+            value={newincidentreport.category || incidentreport.category || ""}
+            onChange={(e) => setnewincidentreport({ ...newincidentreport, category: e.target.value})}
+          />
+          <br/>
+
+          <label>Reported By</label>
+          <input 
+            type='text'
+            disabled={!isEdit}
+            placeholder='enter Reported By'
+            value={newincidentreport.reportedBy || incidentreport.reportedBy || ""}
+            onChange={(e) => setnewincidentreport({ ...newincidentreport, reportedBy: e.target.value})}
+          />
+          <br/> 
+
+          <div className='form_button'>
+            <button onClick={handleEdit}>
+              {isEdit ? "save" : "edit"}
+            </button>
+            <button disabled={isEdit} onClick={handleDelete}>
+              delete
+            </button>
+            <button onClick={handlerestart}>
+              {isEdit ? "cancel" : "close"}
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
